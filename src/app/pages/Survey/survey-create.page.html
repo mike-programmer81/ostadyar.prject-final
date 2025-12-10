@@ -1,0 +1,70 @@
+<div class="dashboard-container">
+
+  <div class="survey-card">
+
+    <div class="card-header">
+      <div class="icon-bar"></div>
+      <h2>ایجاد نظرسنجی جدید</h2>
+    </div>
+
+    <!-- فرم اصلی -->
+    <form (ngSubmit)="onSubmit()" class="survey-form">
+
+      <!-- عنوان -->
+      <div class="form-group">
+        <label>عنوان نظرسنجی</label>
+        <input
+          class="form-input"
+          [(ngModel)]="title"
+          name="title"
+          required
+        />
+      </div>
+
+      <!-- توضیحات -->
+      <div class="form-group">
+        <label>توضیحات</label>
+        <textarea
+          class="form-textarea"
+          [(ngModel)]="description"
+          name="description"
+        ></textarea>
+      </div>
+
+      <!-- گزینه‌ها -->
+      <div class="options-section">
+
+        <div class="section-title">گزینه‌ها</div>
+
+        <div
+          class="option-item"
+          *ngFor="let opt of options; let i = index; trackBy: trackByIndex"
+        >
+         
+
+          <input
+            class="form-input"
+            [(ngModel)]="options[i]"
+            [name]="'option_' + i"
+            placeholder="متن گزینه..."
+          />
+
+          <button type="button" class="btn-remove" (click)="removeOption(i)">
+            ✕
+          </button>
+        </div>
+
+        <button type="button" class="btn-add" (click)="addOption()">
+          + افزودن گزینه
+        </button>
+      </div>
+
+      <!-- دکمه ثبت --- این باید **داخل فرم** باشد -->
+      <button type="submit" class="btn-submit">
+        ثبت نظرسنجی
+      </button>
+
+    </form>
+
+  </div>
+</div>

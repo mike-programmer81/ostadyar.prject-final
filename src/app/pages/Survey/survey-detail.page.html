@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+
+  <div class="survey-card">
+
+    <div class="card-header">
+      <div class="icon-bar"></div>
+      <h2 >{{ survey?.title }}</h2>
+    </div>
+
+    <p class="description" *ngIf="survey?.description">
+      {{ survey?.description }}
+    </p>
+
+    <div *ngIf="survey">
+
+      <div *ngFor="let option of survey.options; let i = index" class="option-box">
+
+        <div class="option-header">
+          <span>{{ option }}</span>
+          <button class="btn-vote" (click)="vote(i)">رأی دهید</button>
+        </div>
+
+        <div class="progress-wrapper" *ngIf="showResults">
+  <div 
+    class="progress-fill" [style.width.%]="getVotePercent(i)"></div>
+      <span class="progress-text">{{ getVotePercent(i) | number:'1.0-0' }}%</span>
+  </div>
+
+      </div>
+
+      <p class="total" *ngIf="showResults">مجموع رأی‌ها: {{ totalVotes }}</p>
+    </div>
+  </div>
+</div>
